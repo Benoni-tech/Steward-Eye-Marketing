@@ -10,7 +10,8 @@ export class ApiError extends Error {
   constructor(public status: number, message: string, public field?: string) { super(message); }
 }
 
-export async function api<T = unknown>(url: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+/** signIn: the sign-in page's own calls, where a 401 means wrong details, not an expired session. */
+export async function api<T = unknown>(url: string, init: { method?: string; body?: unknown; signIn?: boolean } = {}): Promise<T> {
   const res = await fetch(url, {
     method: init.method || 'GET',
     credentials: 'same-origin',
@@ -18,7 +19,7 @@ export async function api<T = unknown>(url: string, init: { method?: string; bod
     headers: init.body !== undefined ? { 'content-type': 'application/json', 'x-se-csrf': csrf() } : { 'x-se-csrf': csrf() },
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
   });
-  if (res.status === 401) {
+  if (res.status === 401 && !init.signIn) {
     window.location.assign('/admin/login');
     throw new ApiError(401, 'Please sign in again.');
   }

@@ -8,7 +8,7 @@ Every link in the header, menus and footer has its own page.
 
 | Address | What it is |
 |---|---|
-| `/` | Home: chess hero, health check, charts, booking, pricing, FAQ, blog |
+| `/` | Home: chess film hero, health check, charts, booking, pricing, FAQ, blog |
 | `/meet-them` | Where your competitors are winning your customers (the charts and platforms) |
 | `/how-we-work` | Listen, plan, do, watch |
 | `/pricing` | Plans |

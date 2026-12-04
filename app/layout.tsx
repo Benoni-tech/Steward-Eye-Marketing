@@ -6,6 +6,11 @@ const urbanist = Urbanist({ subsets: ['latin'], weight: ['400', '500', '600', '7
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://stewardeye.com';
 
+// Every page is built per request so its scripts carry this request's CSP nonce (middleware.ts).
+// A page built ahead of time has no nonce, the browser blocks all its scripts and nothing on it works
+// (this is what broke the admin sign in and the 404 page).
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: 'Steward Eye | Web Design, Social Media, Branding Agency', template: '%s | Steward Eye' },

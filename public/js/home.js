@@ -28,8 +28,8 @@ window.__seStub = window.__seStub || (function () {
 
   // mobile menu
   const mm = $('mm'), burger = $('burger');
-  const openMM = () => { mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; mm.querySelectorAll('li a').forEach((a,i) => a.style.transitionDelay = (reduce ? 0 : 60 + i*45) + 'ms'); setTimeout(() => $('mmClose').focus(), 60); };
-  const closeMM = () => { mm.classList.remove('on'); mm.setAttribute('aria-hidden','true'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; mm.querySelectorAll('li a').forEach(a => a.style.transitionDelay = '0ms'); };
+  const openMM = () => { mm.classList.add('on'); mm.setAttribute('aria-hidden','false'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; mm.querySelectorAll('ol > li > a, ol > li > .mm-tg').forEach((a,i) => a.style.transitionDelay = (reduce ? 0 : 60 + i*45) + 'ms'); setTimeout(() => $('mmClose').focus(), 60); };
+  const closeMM = () => { mm.classList.remove('on'); mm.setAttribute('aria-hidden','true'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; mm.querySelectorAll('ol > li > a, ol > li > .mm-tg').forEach(a => a.style.transitionDelay = '0ms'); };
   burger.addEventListener('click', openMM); $('mmClose').addEventListener('click', () => { closeMM(); burger.focus(); });
   mm.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', closeMM));
   addEventListener('keydown', e => { if (e.key === 'Escape'){ if (mm.classList.contains('on')){ closeMM(); burger.focus(); } setMega(false); } });

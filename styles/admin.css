@@ -122,14 +122,13 @@ textarea.din{resize:vertical;line-height:1.5}
 .team-pw .chk{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13px}
 @media (max-width:860px){.team-form,.team-pw .team-form{grid-template-columns:1fr}.team-copy{flex-direction:column}}
 
-/* ===== sign in: chess render beside a white form card (wide screens); light banner + form on phones ===== */
+/* ===== sign in: the home hero film beside a white form card (wide screens); light banner + form on phones ===== */
 .lg{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;
   background:radial-gradient(60% 50% at 20% 0%,rgba(228,87,46,.14),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(255,255,255,.05),transparent 70%),var(--bg)}
 .lg-card{width:min(1040px,100%);min-height:min(640px,calc(100svh - 48px));display:grid;grid-template-columns:1.05fr 1fr;background:#fff;color:#0a0a0a;border-radius:26px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
 
 .lg-art{position:relative;background:#030303;overflow:hidden;margin:10px;border-radius:18px;min-height:420px}
-.lg-art #chess{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
-.lg-art #chess.on{opacity:1}
+.lg-art #heroVid{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:78% 50%}
 .lg-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(3,3,3,.92) 0%,rgba(3,3,3,.45) 30%,rgba(3,3,3,0) 55%),linear-gradient(180deg,rgba(3,3,3,.55),rgba(3,3,3,0) 22%)}
 .lg-mark{position:absolute;z-index:1;top:22px;left:24px;font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff}
 .lg-mark b,.lg-logo b,.lg-tag b{color:var(--or)}
@@ -169,7 +168,7 @@ textarea.din{resize:vertical;line-height:1.5}
   .lg-card{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100svh;border-radius:0;box-shadow:none}
   .lg-art{min-height:0;height:190px;margin:12px 12px 0;border-radius:20px;
     background:radial-gradient(80% 120% at 100% 100%,rgba(228,87,46,.35),transparent 60%),repeating-conic-gradient(#0d0d0d 0 25%,#050505 0 50%) 0 0/44px 44px}
-  .lg-art #chess{display:none}
+  .lg-art #heroVid{display:none}
   .lg-art::after{background:linear-gradient(90deg,rgba(3,3,3,.85),rgba(3,3,3,.2))}
   .lg-mark{top:18px;left:20px;font-size:18px}
   .lg-tag{left:20px;bottom:18px;font-size:30px}
@@ -178,7 +177,6 @@ textarea.din{resize:vertical;line-height:1.5}
   .lg-form h1,.lg-sub{text-align:left}
   .lg-f input{height:50px;font-size:16px} /* 16px stops iOS zooming into the field */
 }
-@media (prefers-reduced-motion:reduce){.lg-art #chess{transition:none}}
 
 /* lead drawer: WhatsApp first message */
 .wa-box{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--p1)}

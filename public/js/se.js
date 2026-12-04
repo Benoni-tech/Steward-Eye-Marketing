@@ -167,5 +167,14 @@
     });
   }
 
+  // phone menu: Services opens a short list of the services
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.mm-tg');
+    if (!b) return;
+    var on = b.getAttribute('aria-expanded') !== 'true', list = document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded', String(on));
+    if (list) list.hidden = !on;
+  });
+
   window.SE = { post: post, track: track, waLink: waLink, taken: taken, loadTaken: loadTaken, saveHealth: saveHealth, lastHealth: lastHealth, formStart: Date.now() };
 })();

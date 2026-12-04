@@ -3,19 +3,20 @@ import { useEffect, useState } from 'react';
 import { api, ApiError } from '@/components/admin/api';
 import { loginSchema } from '@/lib/validation';
 
-/** Wide screens show the homepage chess render beside the form. Phones get a light banner instead (no WebGL). */
+/** Wide screens show the homepage hero film beside the form. Phones get a light banner instead, and never download it. */
 const WIDE = '(min-width: 900px)';
 
-function useChess() {
+function useHeroFilm() {
   useEffect(() => {
     const mq = matchMedia(WIDE);
+    const v = document.getElementById('heroVid') as HTMLVideoElement | null;
     const load = () => {
-      if (!mq.matches || document.getElementById('chess-js')) return;
-      const s = document.createElement('script');
-      s.id = 'chess-js';
-      s.src = '/js/chess.js';
-      s.async = true;
-      document.body.appendChild(s);
+      if (!v || !mq.matches || v.getAttribute('src')) return;
+      v.src = '/video/hero-home.mp4';
+      // with reduced motion, hold the last frame (the king) instead of playing
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        v.addEventListener('loadedmetadata', () => { v.currentTime = Math.max(0, v.duration - 0.05); }, { once: true });
+      } else void v.play().catch(() => {});
     };
     load();
     mq.addEventListener('change', load);
@@ -31,7 +32,7 @@ export default function LoginPage() {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
-  useChess();
+  useHeroFilm();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,7 +41,7 @@ export default function LoginPage() {
     if (!parsed.success) { setErr(parsed.error.issues[0]?.message || 'Check your details.'); return; }
     setBusy(true); setErr(''); setNote('');
     try {
-      await api('/api/auth/login', { method: 'POST', body: parsed.data });
+      await api('/api/auth/login', { method: 'POST', body: parsed.data, signIn: true });
       window.location.assign('/admin');
     } catch (x) {
       setErr(x instanceof ApiError ? x.message : 'Could not sign in.');
@@ -53,7 +54,7 @@ export default function LoginPage() {
     if (!parsed.success) { setNote(''); setErr('Enter your email above, then tap Forgot password.'); return; }
     setErr('');
     try {
-      await api('/api/auth/reset', { method: 'POST', body: { email: parsed.data } });
+      await api('/api/auth/reset', { method: 'POST', body: { email: parsed.data }, signIn: true });
       setNote('If that email belongs to an admin, a reset link is on its way. Check your inbox.');
     } catch (x) {
       setErr(x instanceof ApiError ? x.message : 'Could not send the link.');
@@ -64,7 +65,7 @@ export default function LoginPage() {
     <main className="lg">
       <div className="lg-card">
         <section className="lg-art" aria-hidden="true">
-          <canvas id="chess" />
+          <video id="heroVid" poster="/video/hero-home.jpg" muted playsInline preload="auto" />
           <span className="lg-mark">steward<b>.</b></span>
           <p className="lg-tag">Every move,<br /><b>watched.</b></p>
         </section>
