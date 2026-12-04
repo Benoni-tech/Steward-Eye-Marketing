@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://stewardeye.com';
-  const pages = ['', '/services', '/services/website-design', '/services/social-media', '/services/ads', '/services/branding', '/services/sms-email', '/work', '/blog', '/meet-them', '/how-we-work', '/pricing', '/faq', '/health-check', '/book'];
+  const pages = ['', '/services', '/services/website-design', '/services/social-media', '/services/ads', '/services/seo', '/services/branding', '/services/sms-email', '/work', '/blog', '/meet-them', '/how-we-work', '/pricing', '/faq', '/health-check', '/book', '/privacy', '/terms'];
   // /tools pages stay out until the tools launch (they're marked noindex while they say "coming soon"); tag pages are noindex
   const posts = (await livePosts(500).catch(() => [])).filter((p) => !p.seo.noindex && !p.seo.canonical);
   const latest = new Map<string, number>();

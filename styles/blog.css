@@ -62,3 +62,6 @@ body:has(.bl-post) .head.clear .logo svg{filter:brightness(0)}
 body:has(.bl-post) .head.clear .burger{color:#0a0a0a;border-color:rgba(0,0,0,.25)}
 body:has(.bl-post) .head .logo svg{transition:filter .35s}
 body:has(.bl-post) .head .nav > a,body:has(.bl-post) .head .nav > button{transition:color .35s,background .2s}
+
+/* pages without a cover image (privacy, terms): space between the date and the text */
+.bl-meta + .bl-body{margin-top:32px}

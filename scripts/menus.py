@@ -4,7 +4,7 @@ P = ''  # run from the project folder: python3 scripts/menus.py
 SOCIAL = {'Instagram': 'https://www.instagram.com/stewardeyeagency/', 'TikTok': 'https://www.tiktok.com/@stewardeye', 'Facebook': 'https://www.facebook.com/profile.php?id=61596258899609'}  # e.g. 'https://instagram.com/stewardeye'
 MAP = {'#top': '/', '#waiting': '/meet-them', '#meet': '/meet-them', '#process': '/how-we-work', '#plans': '/pricing',
        '#faq': '/faq', '#stories': '/blog', '#check': '/health-check', '#book': '/book', '#work': '/work',
-       '#services': '/services', '#social': '/services/social-media', '#ads': '/services/ads',
+       '#services': '/services', '#social': '/services/social-media', '#ads': '/services/ads', '#seo': '/services/seo',
        '#branding': '/services/branding', '#web': '/services/website-design', '#all': '/services'}
 SMS_TARGETS = ('#plans', '/#plans', '#services', '/#services', '/pricing', '/services')
 

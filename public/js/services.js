@@ -269,7 +269,7 @@
   const PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
   const fmt = n => 'GH₵' + Math.round(n).toLocaleString('en-GB');
   const TERMS = [[1,0,'Monthly'],[3,.10,'3 months'],[6,.15,'6 months'],[12,.20,'12 months']];
-  const ORDER = [['web','Website design'],['social','Social media'],['ads','Ads'],['branding','Branding'],['sms','SMS and email']];
+  const ORDER = [['web','Website design'],['social','Social media'],['ads','Ads'],['seo','SEO'],['branding','Branding'],['sms','SMS and email']];
 
   const VIS = {
     web: "<div class=\"svh-r\" aria-hidden=\"true\">\n        <div class=\"bwm\">\n          <div class=\"bwm-bar\"><i></i><i></i><i></i><span>amasbakery.com.gh</span></div>\n          <div class=\"bwm-site\">\n            <div class=\"ms-nav\"><b>Ama's Bakery</b><span>Menu</span><span>About</span><span>Order</span></div>\n            <div class=\"ms-hero\"><div><small>ACCRA</small><h4>Fresh bread, delivered warm.</h4><span class=\"ms-btn\">Order on WhatsApp</span></div></div>\n            <div class=\"ms-tiles\"><i></i><i></i><i></i></div>\n          </div>\n        </div>\n        <div class=\"fl-card c1\"><small>Google</small><b>Ama's Bakery</b><span class=\"u\">amasbakery.com.gh</span><span>Bakery in Accra \u00b7 Open now</span></div>\n        <div class=\"fl-card c2\"><span class=\"pin\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"#E4572E\" aria-hidden=\"true\"><path d=\"M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\"/></svg></span><div><b>On Google Maps</b><span>Directions \u00b7 Call \u00b7 Website</span></div></div>\n        <div class=\"fl-card c3\"><small>WhatsApp</small><b>Do you deliver today?</b></div>\n        <div class=\"fl-card c4\"><small>MoMo</small><b>Payment received GH\u20b5120</b></div>\n      </div>\n",
@@ -407,7 +407,23 @@
         ['What is a sender ID?','The name that shows instead of a number, like AMASBAKERY. We register it with the networks for you. Approval takes about a week.'],
         ['What happens if I use up my SMS?','We tell you before you run out. Extra SMS cost about GH₵0.04 each, paid by MoMo.'],
         ['Do you write the messages?','Yes. You approve every campaign before it goes out.'],
-        ['Is there a contract?','Monthly plans run month to month. If you pay for 3, 6 or 12 months upfront, you get the discount for that period.']] }
+        ['Is there a contract?','Monthly plans run month to month. If you pay for 3, 6 or 12 months upfront, you get the discount for that period.']] },
+    seo:{ topic:'SEO', h1:'Beat your competitors with <b>the right SEO package.</b>',
+      p:'We make your website easy for Google to read, trust and show: fixing what\'s broken, setting up the technical basics and adding content that answers what your customers search for.',
+      pkHead:'Find out where you stand, fix it once, or keep climbing every month. <br>One-off or monthly.', billing:'once',
+      cards:[
+        { name:'SEO Audit', sub:'For businesses that want to know where they stand<br>before spending more.', price:800, per:'one<br>payment', mo:'One-off',
+          items:[[1,'Full check against our SEO checklist'],[1,'Report: what\'s broken, what\'s missing, what to fix first'],[1,'Search Console set up and connected'],[1,'A 30-minute call to walk you through it'],[0,'Fixes done for you'],[0,'Researched articles']] },
+        { name:'SEO Fix', sub:'For sites built without SEO,<br>or built by another designer.', price:3000, per:'one<br>payment', mo:'One-off',
+          items:[[1,'Everything in the Audit'],[1,'Title tags and meta descriptions on every page'],[1,'Headings, alt text and internal links fixed'],[1,'Schema for your business, pages and FAQs'],[1,'Sitemap, robots.txt, favicon and share image'],[1,'Google Business Profile set up or optimised'],[1,'Template leftovers and duplicate pages cleaned out'],[1,'10 researched articles, once the blog is ready']] },
+        { name:'SEO Growth', sub:'For businesses that want to keep climbing,<br>not fix it once and stop.', price:2500, per:'/ month', mo:'Billed monthly', monthly:true,
+          items:[[1,'Everything in SEO Fix in the first month'],[1,'4 researched articles every month'],[1,'Monthly Search Console check, indexing issues fixed'],[1,'Old pages refreshed, internal links added'],[1,'Weekly Google Business Profile posts and review replies'],[1,'Monthly report: clicks, searches and top pages']] }],
+      note:'Add-ons: extra articles GH₵200 each. Meta ads to push new articles from GH₵500, plus ad spend. Website care (updates, backups, small changes) GH₵250 a month.',
+      faqs:[['Which package should I start with?','If you\'re not sure, start with the Audit. It shows what\'s broken and what to fix first, and you decide from there.'],
+        ['My website was built by someone else. Can you still help?','Yes. SEO Fix is made for sites built without SEO, or built by another designer.'],
+        ['How soon will I see results?','Fixes help Google read your site straight away, but climbing in search takes time. It depends on your industry and how strong your competitors are online.'],
+        ['Do you guarantee first place on Google?','No. Nobody can honestly promise that. We promise the work is done properly, checked every month and reported honestly.'],
+        ['What do you need from me?','Access to your website, and your Google account so we can connect Search Console and your Business Profile.']] }
   };
 
   // ===== hero visual: stacked layers that drop in, Flinta-style, on black =====
@@ -452,7 +468,7 @@
     { id:'tools', client:'Steward Eye free tools', what:'Invoice, receipt, QR and branding tools', svc:['web'], mk:'browsers', imgs:['tools-landing','tools-invoice'] },
     { id:'admin', client:'Steward Eye admin', what:'Analytics, bookings and blog dashboard', svc:['web'], mk:'browser', imgs:['admin'] }
   ];
-  const SVNAME = { web:'Website design', social:'Social media', ads:'Ads', branding:'Branding', sms:'SMS and email' };
+  const SVNAME = { web:'Website design', social:'Social media', ads:'Ads', seo:'SEO', branding:'Branding', sms:'SMS and email' };
   const im = (n, cls = '') => `<img class="${cls}" src="/img/work/${n}.jpg" alt="" loading="lazy" decoding="async">`;
   const MK = {
     slides:w => `<div class="mk mk-slides">${w.imgs.slice(0, 4).reverse().map((n, i) => `<div class="sl" style="--i:${i}">${im(n)}</div>`).join('')}</div>`,
@@ -510,7 +526,7 @@
         </div>`;
       return;
     }
-    const list = k === 'all' ? WORK.filter(w => ['doresa','nova','lasting','cfc','mint','crypto'].includes(w.id)) : WORK.filter(w => w.svc.includes(k === 'sms' ? 'ads' : k)).slice(0, 6);
+    const list = k === 'all' ? WORK.filter(w => ['doresa','nova','lasting','cfc','mint','crypto'].includes(w.id)) : WORK.filter(w => w.svc.includes(k === 'sms' ? 'ads' : k === 'seo' ? 'web' : k)).slice(0, 6);
     $('svWork').innerHTML = `<div class="sv-head"><h2 class="big hl" style="max-width:15ch">${k === 'all' ? 'Proof, <b>not promises.</b>' : 'Work that <b>wins customers.</b>'}<span class="sub">Real clients, real pages, real results.</span></h2><a class="more" href="#work" data-wfilter="${k === 'all' ? 'all' : k}">See all work →</a></div>
       <div class="wk-grid">${list.map((w, i) => wcard(w, wide(list.length, i))).join('')}</div>`;
   }
@@ -540,13 +556,14 @@
   const priceFor = c => { const [n, d] = TERMS[term]; const pm = Math.round(c.base * (1 - d) / 10) * 10; return { pm, total:pm * n, save:(c.base - pm) * n, n }; };
   // "Get started" opens WhatsApp with the package written in (se.js fills the message); a free call is the second choice
   const planActs = (s, c, cost) => {
-    const ref = (s.topic + '-' + c.name).toUpperCase().replace(/[^A-Z0-9]+/g, '-');
-    return `<div class="pc-acts">${CTA('https://wa.me/233533806791', 'Get started', 'cta-w sm', ` target="_blank" rel="noopener" data-wa="${s.topic}, ${c.name} package (${cost})" data-ref="${ref}" data-track="WhatsApp: ${s.topic}, ${c.name}"`)}<a class="pc-link" href="#book" data-jump>or book a free call</a></div>`;
+    const what = c.name.startsWith(s.topic) ? c.name : `${s.topic}, ${c.name}`; // "SEO Audit", not "SEO, SEO Audit"
+    const ref = what.toUpperCase().replace(/[^A-Z0-9]+/g, '-');
+    return `<div class="pc-acts">${CTA('https://wa.me/233533806791', 'Get started', 'cta-w sm', ` target="_blank" rel="noopener" data-wa="${what} package (${cost})" data-ref="${ref}" data-track="WhatsApp: ${what}"`)}<a class="pc-link" href="#book" data-jump>or book a free call</a></div>`;
   };
   function cardHTML(c, s){
     let price, per, mo, cost;
     if (s.billing === 'terms'){ const p = priceFor(c); price = fmt(p.pm); per = '/ month'; mo = p.n === 1 ? 'Billed monthly' : `${fmt(p.total)} every ${p.n} months · save ${fmt(p.save)}`; cost = p.n === 1 ? `${price} a month` : `${price} a month, paying for ${p.n} months`; }
-    else { price = fmt(c.price); per = c.per; mo = c.mo; cost = `${price}, one payment`; }
+    else { price = fmt(c.price); per = c.per; mo = c.mo; cost = c.monthly ? `${price} a month` : `${price}, one payment`; }
     return `<article class="pc">
       <div class="pc-top"><h3>${c.name}</h3>${c.tag ? `<span class="pc-tag">${c.tag}</span>` : ''}</div>
       <p class="pc-sub">${c.sub}</p>
@@ -582,7 +599,12 @@
       ['No list of past buyers', 'Most businesses never keep their customers\' numbers. Without a list, every sale is a one-off.', 'Your customer list'],
       ['Asked, but didn\'t buy', 'Lots of people ask the price and go quiet. A friendly SMS a day or two later brings many of them back.', 'SMS, WhatsApp'],
       ['Messages from a strange number', 'An SMS from an unknown number looks like a scam. Sent from your business name, it gets read.', 'SMS sender name'],
-      ['Offers nobody hears about', 'A sale only works if people know about it. One message to your list on the right day can fill the shop.', 'SMS, email']] }
+      ['Offers nobody hears about', 'A sale only works if people know about it. One message to your list on the right day can fill the shop.', 'SMS, email']] },
+    seo:{ h:'Why can\'t customers <b>find me on Google?</b>', sub:'They searched. Your competitor showed up.', rows:[
+      ['Google can\'t read your site', 'Missing titles, messy headings and no schema make it hard for Google to tell what you sell, so it shows someone else.', 'Titles, headings, schema'],
+      ['Not on Maps', 'Without a Google Business Profile that\'s set up properly, you miss the people searching for what you sell nearby.', 'Google Business Profile, Maps'],
+      ['No answers to their questions', 'Buyers search questions before they buy. Without articles that answer them, your site never comes up.', 'Researched articles'],
+      ['Set up once, then forgotten', 'Search changes and pages go stale. Without regular checks, indexing problems pile up and you slide down.', 'Search Console, monthly checks']] }
   };
   // the black row walks down the list while it's on screen, like the home page
   let needTimer = null, needI = 0, needHold = false;
@@ -609,16 +631,19 @@
       </div>${iso(cur)}`;
     $('svPk').innerHTML = `<div class="pl-head"><h2 class="big hl" style="max-width:15ch">Pick your package. <b>Start this week.</b><span class="sub">${s.pkHead.replace('<br>', '')}</span></h2><div class="pl-r">${s.billing === 'terms' ? `<div class="terms" role="group" aria-label="How long to pay for">${TERMS.map(([n, d, l], i) => `<button type="button" data-term="${i}" aria-pressed="${i === term}">${l}${d ? `<small>save ${d * 100}%</small>` : ''}</button>`).join('')}</div>` : ''}</div></div>
       <div class="pcards" id="svCards"></div>
-      <article class="pwide"><div><h3>${s.wide.h}</h3><p>${s.wide.p}</p></div><div class="pw-price"><b>Quoted</b><span>after a free call</span></div><ul>${s.wide.list.map(t => `<li>${CHK}${t}</li>`).join('')}</ul>${CTA('#book', 'Get a quote', 'cta-w sm', ' data-jump')}</article>
+      ${s.wide ? `<article class="pwide"><div><h3>${s.wide.h}</h3><p>${s.wide.p}</p></div><div class="pw-price"><b>Quoted</b><span>after a free call</span></div><ul>${s.wide.list.map(t => `<li>${CHK}${t}</li>`).join('')}</ul>${CTA('#book', 'Get a quote', 'cta-w sm', ' data-jump')}</article>` : ''}
       <p class="cmp-note">${s.note}</p>`;
     renderCards();
     renderNeed(cur);
+    $('worth').style.display = s.worth ? '' : 'none';
+    if (s.worth){
     const w = s.worth;
-    $('svWorth').innerHTML = `<h2 class="big hl" style="max-width:15ch">Is it worth it? <b>Do the maths.</b><span class="sub">Bought one by one, the same work costs far more.</span></h2>
-      <div class="worth"><article class="w-sep"><h3>Bought one by one</h3><ul>${w.items.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="w-tot"><span>Total</span><b>${w.total}</b></div></article>
-        <article class="w-pkg"><h3>${w.pkg}</h3><b class="w-big">${w.price}</b><p>${w.keep}</p>${CTA('#packages', 'See the packages', 'cta-w sm', ' data-jump')}</article></div>
-      <div class="why3">${w.reasons.map(([h, p], i) => `<div><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
-      <p class="w-honest">${w.honest}</p>`;
+      $('svWorth').innerHTML = `<h2 class="big hl" style="max-width:15ch">Is it worth it? <b>Do the maths.</b><span class="sub">Bought one by one, the same work costs far more.</span></h2>
+        <div class="worth"><article class="w-sep"><h3>Bought one by one</h3><ul>${w.items.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="w-tot"><span>Total</span><b>${w.total}</b></div></article>
+          <article class="w-pkg"><h3>${w.pkg}</h3><b class="w-big">${w.price}</b><p>${w.keep}</p>${CTA('#packages', 'See the packages', 'cta-w sm', ' data-jump')}</article></div>
+        <div class="why3">${w.reasons.map(([h, p], i) => `<div><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+        <p class="w-honest">${w.honest}</p>`;
+    }
     $('svFaq').innerHTML = `<div><span class="eyebrow">FAQ</span><h2 class="big hl" style="margin-top:18px">Still thinking? <b>Your competitor isn't.</b><span class="sub">${s.topic} questions, answered straight.</span></h2></div>
       <div class="qa">${s.faqs.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}<i>${PLUS}</i></summary><p>${a}</p></details>`).join('')}</div>`;
     const sel = $('fTopic'); if (sel) [...sel.options].forEach(o => o.selected = o.text === s.topic);
@@ -715,7 +740,7 @@
     const m = document.querySelector('main'); m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap');
   }
   function route(h){
-    $('results').style.display = h === 'web' ? '' : 'none';
+    $('results').style.display = h === 'web' || h === 'seo' ? '' : 'none';
     setTimeout(() => window.fitCta && window.fitCta(), 60);
     if (SV[h]){ show('svc'); render(h); workSection(h); }
     else if (h === 'work'){ show('work'); renderWork(); workSection('work'); }
