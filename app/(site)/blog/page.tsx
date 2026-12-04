@@ -7,8 +7,8 @@ import '@/styles/home.css';
 import '@/styles/blog.css';
 
 export const dynamic = 'force-dynamic';
-const P = { path: '/blog', title: 'Blog', description: 'Short, practical guides for Ghanaian businesses: get found, get trusted and get paid.' };
-export const metadata = meta(P);
+const P = { path: '/blog', title: 'Business Tips and Marketing Guides | Steward Eye Blog', description: 'Short, practical marketing guides for businesses in Ghana. Learn how to get found on Google, win customers on social media and get paid faster.' };
+export const metadata = meta({ ...P, absoluteTitle: true });
 
 export default async function BlogPage() {
   const [posts, cats] = await Promise.all([livePosts(), categories()]);

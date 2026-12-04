@@ -1,7 +1,7 @@
 import SectionPage from '@/components/SectionPage';
 import { meta, pageSchema } from '@/lib/seo';
 
-const P = { path: '/meet-them', title: 'Where your competitors are winning your customers', description: 'Ghana is online and paying by MoMo. See where buyers look before they buy, and where your competitors are already waiting for them.' };
+const P = { path: '/meet-them', title: 'Where Your Customers Are Online in Ghana', description: 'Ghana is online and paying by MoMo. See where your customers look before they buy online, and where your competitors are already waiting for them.' };
 export const metadata = meta(P);
 
 export default function Page() {

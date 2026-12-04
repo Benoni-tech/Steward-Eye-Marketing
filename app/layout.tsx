@@ -8,7 +8,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://stewardeye.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: 'Steward Eye · Digital marketing agency in Ghana', template: '%s · Steward Eye' },
+  title: { default: 'Steward Eye | Web Design, Social Media, Branding Agency', template: '%s | Steward Eye' },
   description: 'A digital marketing agency in Ghana that helps businesses get found, get trusted and get paid.',
   openGraph: { type: 'website', siteName: 'Steward Eye', locale: 'en_GH' },
   twitter: { card: 'summary_large_image' },

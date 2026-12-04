@@ -14,7 +14,7 @@ type Props = { params: Promise<{ cat: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await categoryBySlug((await params).cat);
   if (!c) return { title: 'Not found' };
-  return meta({ path: `/blog/category/${c.id}`, title: `${c.name} articles`, description: c.description || `Steward Eye articles about ${c.name.toLowerCase()} for businesses in Ghana.` });
+  return meta({ path: `/blog/category/${c.id}`, title: c.name, description: c.description || `Steward Eye articles about ${c.name.toLowerCase()} for businesses in Ghana.` });
 }
 
 export default async function CategoryPage({ params }: Props) {

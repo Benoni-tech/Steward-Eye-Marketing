@@ -6,8 +6,8 @@ import '@/styles/health.css';
 
 const P = {
   path: '/health-check',
-  title: 'Free business health check',
-  description: 'How healthy is your business online? Answer a few quick questions in 3 levels, see where you are losing customers and get a plan. Free.',
+  title: 'Free Business Health Check',
+  description: 'How healthy is your business online? Answer a few quick questions, see where you are losing customers to competitors and get a free plan to fix it.',
 };
 export const metadata = meta(P);
 

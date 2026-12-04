@@ -6,8 +6,8 @@ import '@/styles/services.css';
 
 const P = {
   path: '/services',
-  title: 'Services',
-  description: 'Beat your competitors with the right package: websites, social media, ads, branding, SMS and email, or build your own bundle.',
+  title: 'Digital Marketing Services in Ghana',
+  description: 'Websites, social media, ads, branding, SMS and email for businesses in Ghana. Compare packages and prices, or build your own bundle and save.',
 };
 export const metadata = meta(P);
 

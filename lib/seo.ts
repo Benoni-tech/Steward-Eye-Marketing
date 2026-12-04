@@ -130,6 +130,8 @@ export function blogSchema(posts: { slug: string; title: string }[]) {
 
 /** Title, description, canonical address and social share card for a page. */
 export function meta(opts: { path: string; title: string; description: string; absoluteTitle?: boolean; image?: string; type?: 'website' | 'article' }): Metadata {
+  // share cards (WhatsApp, Facebook) show the full title, brand included
+  const full = opts.absoluteTitle ? opts.title : `${opts.title} | ${SITE.name}`;
   return {
     title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
     description: opts.description,
@@ -137,13 +139,13 @@ export function meta(opts: { path: string; title: string; description: string; a
     openGraph: {
       type: opts.type || 'website',
       url: opts.path,
-      title: opts.title,
+      title: full,
       description: opts.description,
       siteName: SITE.name,
       locale: 'en_GH',
       ...(opts.image ? { images: [opts.image] } : {}),
     },
-    twitter: { card: 'summary_large_image', title: opts.title, description: opts.description, ...(opts.image ? { images: [opts.image] } : {}) },
+    twitter: { card: 'summary_large_image', title: full, description: opts.description, ...(opts.image ? { images: [opts.image] } : {}) },
   };
 }
 

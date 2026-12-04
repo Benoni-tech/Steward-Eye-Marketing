@@ -71,7 +71,7 @@ export function scoreSeo(i: SeoInput): { score: number; tests: SeoTest[]; words:
     T('headline', 'Steward Eye rules', i.title.trim().length >= 70 && i.title.trim().length <= 100, `Headline is ${i.title.trim().length} characters. Aim for about 85.`, 4),
     T('sub-words', 'Steward Eye rules', subs.length > 0 && subs.every((s) => words(s) <= 7), subs.length ? 'Every subheading is 7 words or fewer.' : 'Add subheadings of 7 words or fewer.', 4),
     T('captions', 'Steward Eye rules', captions >= 2, `${captions} image caption${captions === 1 ? '' : 's'}. You need at least 2.`, 4),
-    T('desc-len', 'Steward Eye rules', dlen >= 120 && dlen <= 160, `Meta description is ${dlen} characters. Aim for 120 to 160.`, 4),
+    T('desc-len', 'Steward Eye rules', dlen >= 140 && dlen <= 160, `Meta description is ${dlen} characters. Aim for 140 to 160.`, 4),
     T('tags', 'Steward Eye rules', i.tags.length >= 3, `${i.tags.length} tag${i.tags.length === 1 ? '' : 's'}. Add at least 3.`, 2),
     T('category', 'Steward Eye rules', !!i.category, 'A category is picked.', 2),
   ];

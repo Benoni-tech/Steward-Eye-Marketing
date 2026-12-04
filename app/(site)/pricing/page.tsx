@@ -1,7 +1,7 @@
 import SectionPage from '@/components/SectionPage';
 import { meta, pageSchema, offerCatalogSchema } from '@/lib/seo';
 
-const P = { path: '/pricing', title: 'Pricing', description: 'Social media, ads and website prices in cedis. Starter from GH₵1,800 a month, websites from GH₵1,500. Month to month after three months.' };
+const P = { path: '/pricing', title: 'Website, Social Media and Ads Prices in Ghana', description: 'Social media, ads and website prices in cedis. Starter from GH₵1,800 a month, websites from GH₵1,500. Month to month after three months.' };
 export const metadata = meta(P);
 
 export default function Page() {

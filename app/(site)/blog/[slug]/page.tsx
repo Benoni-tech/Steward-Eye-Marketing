@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: p.seo.canonical || path },
     robots: { index: !p.seo.noindex, follow: !p.seo.nofollow },
     openGraph: {
-      type: 'article', url: path, title: p.seo.ogTitle || title, description: p.seo.ogDescription || p.excerpt, siteName: SITE.name, locale: 'en_GH',
+      type: 'article', url: path, title: p.seo.ogTitle || `${title} | ${SITE.name}`, description: p.seo.ogDescription || p.excerpt, siteName: SITE.name, locale: 'en_GH',
       ...(image ? { images: [image] } : {}),
       publishedTime: new Date(p.publishAt).toISOString(), modifiedTime: new Date(p.updatedAt).toISOString(), authors: [SITE.author], section: p.category, tags: p.tags,
     },
-    twitter: { card: 'summary_large_image', title: p.seo.ogTitle || title, description: p.seo.ogDescription || p.excerpt, ...(image ? { images: [image] } : {}) },
+    twitter: { card: 'summary_large_image', title: p.seo.ogTitle || `${title} | ${SITE.name}`, description: p.seo.ogDescription || p.excerpt, ...(image ? { images: [image] } : {}) },
   };
 }
 

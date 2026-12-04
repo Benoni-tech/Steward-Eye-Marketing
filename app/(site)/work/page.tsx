@@ -4,7 +4,7 @@ import { servicesHtml } from '@/content/services';
 import { meta, pageSchema } from '@/lib/seo';
 import '@/styles/services.css';
 
-const P = { path: '/work', title: 'Our work', description: 'Social media pages, branding and websites we have built for businesses in Ghana and beyond.' };
+const P = { path: '/work', title: 'Our Work: Websites, Social Media, Branding', description: 'Websites, social media pages and branding we have built for businesses in Ghana and beyond. See real client work, from online stores to logos.' };
 export const metadata = meta(P);
 
 export default function WorkPage() {

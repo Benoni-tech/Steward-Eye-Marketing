@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 const P = {
   path: '/',
-  title: 'Steward Eye · Your competitors are winning your customers. Let\'s fix that.',
+  title: 'Steward Eye | Web Design, Social Media, Branding Agency',
   description: 'Websites, social media, ads and branding for Ghanaian businesses. Take the free 1-minute health check and see where competitors are beating you.',
 };
 export const metadata = meta({ ...P, absoluteTitle: true });
