@@ -43,17 +43,20 @@ vec2 map(vec3 p){
  for(int k=0;k<2;k++){
   float zr=-2.7*float(k),ox=float(k)*S*.5;
   vec3 q=p-vec3(ox,0.,zr);
-  float id=clamp(floor(q.x/S+.5),-8.,40.);
-  float d;
-  if(k==0&&abs(id-2.)<.5){d=min(pawn(q-vec3((id-1.)*S,0.,0.)),pawn(q-vec3((id+1.)*S,0.,0.)));}
-  else d=pawn(q-vec3(id*S,0.,0.));
+  // every pawn in a row fits inside a slab 1.5 high and 1.2 deep: far from it, its distance is a safe step and the pawns are skipped
+  float d=max(q.y-1.5,abs(q.z)-.6);
+  if(d<.15){
+   float id=clamp(floor(q.x/S+.5),-8.,40.);
+   if(k==0&&abs(id-2.)<.5){d=min(pawn(q-vec3((id-1.)*S,0.,0.)),pawn(q-vec3((id+1.)*S,0.,0.)));}
+   else d=pawn(q-vec3(id*S,0.,0.));
+  }
   best=min(best,d);
  }
  if(best<r.x)r=vec2(best,1.);
  // the hero piece
  vec3 h=p-vec3(HX,0.,F);float cs=cos(RY),sn=sin(RY);h.xz=mat2(cs,-sn,sn,cs)*h.xz;
  float bb=length(h-vec3(0.,1.2,0.))-1.5;
- float dh=bb>.3?bb:mix(pawn(h),king(h),M);
+ float dh=bb>.3?bb:M<.001?pawn(h):M>.999?king(h):mix(pawn(h),king(h),M);
  if(dh<r.x)r=vec2(dh,2.);
  if(CK>.01&&length(p.xz-vec2(HX,F))<2.2){float dc=cash(p);if(dc<r.x)r=vec2(dc,4.);}
  return r;}
@@ -146,7 +149,7 @@ void main(){
   function size(){
     const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     mob = r.width < 760;
-    const cap = 1500000, px = r.width * r.height * d * d * scale * scale, k = px > cap ? Math.sqrt(cap / px) : 1;
+    const cap = 1000000, px = r.width * r.height * d * d * scale * scale, k = px > cap ? Math.sqrt(cap / px) : 1;
     W = Math.max(1, Math.round(r.width * d * scale * k)); H = Math.max(1, Math.round(r.height * d * scale * k));
     if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
   }
@@ -183,7 +186,9 @@ void main(){
     const t = (ms - start) / 1000, dt = ms - last;
     // after the intro, 30 fps is plenty
     if (t > 5 && dt < 30){ requestAnimationFrame(loop); return; }
-    if (last && t < 5){ slow = slow * .9 + (dt > 45 ? 1 : 0) * .1; if (slow > .5 && scale > .5){ scale -= .1; size(); slow = 0; } }
+    // too slow for this device: draw fewer pixels (the scene is dark and soft, so it barely shows).
+    // During the intro aim for about 25 fps; after it, frames are spaced at 30 fps, so allow a little more.
+    if (last && dt < 500){ slow = slow * .9 + (dt > (t < 5 ? 40 : 55) ? 1 : 0) * .1; if (slow > .5 && scale > .45){ scale -= .1; size(); slow = 0; } }
     last = ms;
     draw(t);
     if (!cv.classList.contains('on')) cv.classList.add('on');
