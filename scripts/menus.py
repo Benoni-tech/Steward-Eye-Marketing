@@ -15,8 +15,7 @@ def fix_block(b):
         new = MAP.get(key, href)
         return f'href="{new}"'
     b = re.sub(r'href="(/?#[a-z]+)"', rep, b)
-    # SMS and email gets its own service page
-    b = re.sub(r'href="[^"]*"((?:(?!</a>).)*?<b>SMS and email</b>)', r'href="/services/sms-email"\1', b, flags=re.S)
+    # SMS and email is paused as a service (/services/sms-email redirects to /services), so nothing links to it
     b = b.replace('<use href="/#wm">', '<use href="#wm">')
     b = b.replace('<a href="/how-we-work">How we work</a><a href="/how-we-work">How we work</a>', '<a href="/how-we-work">How we work</a>')
     # social links without a real address yet are hidden (add them in SOCIAL and run this again)
@@ -30,7 +29,6 @@ def fix_block(b):
         if url: b = re.sub(rf'<a class="soc" href="[#/]"\s*aria-label="{name}">', f'<a class="soc" href="{url}" target="_blank" rel="noopener" aria-label="{name}">', b)
         else: b = re.sub(rf'<a class="soc" href="[#/]"\s*aria-label="{name}">.*?</a>', '', b, flags=re.S)
     # footer: every service and company page listed; free tools marked "coming soon"
-    b = b.replace('<a href="/services/website-design">Website design</a></div>', '<a href="/services/website-design">Website design</a><a href="/services/sms-email">SMS and email</a></div>')
     if '<a href="/how-we-work">How we work</a><a href="/pricing">' not in b:
         b = b.replace('<p>Company</p><a href="/work">Our work</a>', '<p>Company</p><a href="/work">Our work</a><a href="/how-we-work">How we work</a>')
     b = b.replace('<a href="/blog">Blog</a><a href="/book">Book a free call</a></div>', '<a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/book">Book a free call</a></div>')

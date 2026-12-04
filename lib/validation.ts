@@ -11,7 +11,7 @@ const clean = (max: number) =>
 const cleanText = (max: number) =>
   z.string().transform((s) => s.replace(CONTROL, '').trim()).pipe(z.string().max(max, `Keep this under ${max} characters.`));
 
-export const TOPICS = ['Not sure yet', 'Social media', 'Ads', 'SEO', 'Branding', 'Website design', 'SMS and email'] as const;
+export const TOPICS = ['Not sure yet', 'Social media', 'Ads', 'SEO', 'Branding', 'Website design'] as const;
 
 export const phoneSchema = z
   .string()

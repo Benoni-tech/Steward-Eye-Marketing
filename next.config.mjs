@@ -29,6 +29,8 @@ const nextConfig = {
       { source: '/tools/invoice-generator', destination: '/tools/invoice', permanent: true },
       { source: '/tools/receipt-generator', destination: '/tools/receipt', permanent: true },
       { source: '/tools/qr', destination: '/tools/whatsapp-qr', permanent: true },
+      // SMS and email is paused as a service; not permanent, so it can come back
+      { source: '/services/sms-email', destination: '/services', permanent: false },
     ];
   },
 };

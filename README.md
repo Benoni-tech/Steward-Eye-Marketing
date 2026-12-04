@@ -16,7 +16,7 @@ Every link in the header, menus and footer has its own page.
 | `/health-check` | The free 7-question health check |
 | `/book` | Book a free call |
 | `/services` | All services and the bundle builder |
-| `/services/website-design`, `/services/social-media`, `/services/ads`, `/services/branding`, `/services/sms-email` | One page per service with packages |
+| `/services/website-design`, `/services/social-media`, `/services/ads`, `/services/seo`, `/services/branding` | One page per service with packages (SMS and email is paused; its address redirects to `/services`) |
 | `/work` | Our work |
 | `/blog`, `/blog/[slug]` | Articles written in the admin |
 | `/tools`, `/tools/[tool]` | Free tools, "coming soon" for now (the finished tools wait in `later/tools`) |

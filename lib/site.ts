@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Steward Eye',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://stewardeye.com').replace(/\/$/, ''),
-  description: 'A digital marketing agency in Ghana: websites, social media, ads, branding, SMS and email for businesses that want more customers.',
+  description: 'A digital marketing agency in Ghana: websites, social media, ads, SEO and branding for businesses that want more customers.',
   phone: '+233533806791',
   founder: 'Ben-oni Blay',
   author: 'Ben-oni Blay', // shown as the writer of blog articles

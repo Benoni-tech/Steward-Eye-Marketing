@@ -269,7 +269,7 @@
   const PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>';
   const fmt = n => 'GH₵' + Math.round(n).toLocaleString('en-GB');
   const TERMS = [[1,0,'Monthly'],[3,.10,'3 months'],[6,.15,'6 months'],[12,.20,'12 months']];
-  const ORDER = [['web','Website design'],['social','Social media'],['ads','Ads'],['seo','SEO'],['branding','Branding'],['sms','SMS and email']];
+  const ORDER = [['web','Website design'],['social','Social media'],['ads','Ads'],['seo','SEO'],['branding','Branding']];
 
   const VIS = {
     web: "<div class=\"svh-r\" aria-hidden=\"true\">\n        <div class=\"bwm\">\n          <div class=\"bwm-bar\"><i></i><i></i><i></i><span>amasbakery.com.gh</span></div>\n          <div class=\"bwm-site\">\n            <div class=\"ms-nav\"><b>Ama's Bakery</b><span>Menu</span><span>About</span><span>Order</span></div>\n            <div class=\"ms-hero\"><div><small>ACCRA</small><h4>Fresh bread, delivered warm.</h4><span class=\"ms-btn\">Order on WhatsApp</span></div></div>\n            <div class=\"ms-tiles\"><i></i><i></i><i></i></div>\n          </div>\n        </div>\n        <div class=\"fl-card c1\"><small>Google</small><b>Ama's Bakery</b><span class=\"u\">amasbakery.com.gh</span><span>Bakery in Accra \u00b7 Open now</span></div>\n        <div class=\"fl-card c2\"><span class=\"pin\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"#E4572E\" aria-hidden=\"true\"><path d=\"M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\"/></svg></span><div><b>On Google Maps</b><span>Directions \u00b7 Call \u00b7 Website</span></div></div>\n        <div class=\"fl-card c3\"><small>WhatsApp</small><b>Do you deliver today?</b></div>\n        <div class=\"fl-card c4\"><small>MoMo</small><b>Payment received GH\u20b5120</b></div>\n      </div>\n",
@@ -388,26 +388,6 @@
         ['How does the launch credit work?','We run a Facebook and Instagram ad announcing your new look, paid for with your Meta credit.'],
         ['Can I pay in parts?','Yes. Pay 60% to start and 40% on delivery, by MoMo or bank transfer.']] },
 
-    sms:{ topic:'SMS and email', h1:'Beat your competitors with <b>the right SMS and email package.</b>',
-      p:'Messages that bring buyers back: offers, reminders and thank-yous by SMS from your business name, plus email newsletters, all written and sent for you.',
-      pkHead:'SMS credits, messages written for you and follow-ups that run on their own. <br>Pay for longer and save.', billing:'terms',
-      cards:[
-        { name:'Starter', sub:'For businesses with a customer list to wake up.<br>SMS only.', base:600,
-          items:[[1,'1,500 SMS a month included'],[1,'Sender ID in your business name'],[1,'2 offer campaigns a month'],[1,'Customer list cleaned and sorted'],[1,'Monthly report'],[0,'Email newsletters']] },
-        { name:'Growth', tag:'Most picked', sub:'For businesses ready to bring buyers back.<br>SMS and email.', base:1200,
-          items:[[1,'4,000 SMS a month included'],[1,'4 SMS campaigns a month'],[1,'2 email newsletters a month'],[1,'Automatic follow-up for new leads'],[1,'Birthday and thank-you messages'],[1,'Weekly report']] },
-        { name:'Pro', sub:'For brands that sell to their list every week.<br>Everything automated.', base:2000,
-          items:[[1,'8,000 SMS a month included'],[1,'Weekly SMS campaigns'],[1,'4 email newsletters a month'],[1,'Payment and booking reminders'],[1,'Lists split by what people buy'],[1,'Weekly numbers call']] }],
-      wide:{ h:'Big list or many branches?', p:'Large lists, several sender IDs and custom automations, quoted after a call.', list:['Lists above 20,000','Several branches','Custom automations'] },
-      note:'Prices are per month and include the SMS credits listed. Extra SMS cost about GH₵0.04 each. Pay for 3, 6 or 12 months upfront and save. Sender IDs need about a week to be approved by the networks.',
-      worth:{ items:[['4,000 SMS credits','GH₵160'],['4 SMS campaigns written and sent','GH₵600'],['2 email newsletters designed and sent','GH₵700'],['Lead follow-up set up','GH₵300'],['Birthday and thank-you messages','GH₵200'],['Weekly reports','GH₵300']], total:'GH₵2,260', pkg:'Growth, per month', price:'GH₵1,200', keep:'You keep <b>GH₵1,060</b> a month.',
-        reasons:[['Your old buyers are your cheapest sales.','People who bought once already trust you. A short message at the right time brings many of them back.'],['SMS gets read.','An SMS from your business name lands on every kind of phone, with or without data, and most people read it within minutes.'],['Follow-ups shouldn\'t depend on memory.','Thank-yous, reminders and offers go out on their own, so no lead is left waiting.']],
-        honest:'We can\'t promise a number of sales. We promise messages that are written well, sent on time and reported honestly.' },
-      faqs:[['Where do the phone numbers come from?','From your own customers: past buyers, people who messaged you and people who filled your forms. We never buy lists, and every message has a way to stop receiving them.'],
-        ['What is a sender ID?','The name that shows instead of a number, like AMASBAKERY. We register it with the networks for you. Approval takes about a week.'],
-        ['What happens if I use up my SMS?','We tell you before you run out. Extra SMS cost about GH₵0.04 each, paid by MoMo.'],
-        ['Do you write the messages?','Yes. You approve every campaign before it goes out.'],
-        ['Is there a contract?','Monthly plans run month to month. If you pay for 3, 6 or 12 months upfront, you get the discount for that period.']] },
     seo:{ topic:'SEO', h1:'Beat your competitors with <b>the right SEO package.</b>',
       p:'We make your website easy for Google to read, trust and show: fixing what\'s broken, setting up the technical basics and adding content that answers what your customers search for.',
       pkHead:'Find out where you stand, fix it once, or keep climbing every month. <br>One-off or monthly.', billing:'once',
@@ -433,7 +413,6 @@
     social:'<path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z"/>',
     ads:'<path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14l1.5 5h3"/>',
     branding:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
-    sms:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
     work:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'
   };
   const rh = (cx, cy, w, h) => `${cx},${cy - h / 2} ${cx + w / 2},${cy} ${cx},${cy + h / 2} ${cx - w / 2},${cy}`;
@@ -468,7 +447,7 @@
     { id:'tools', client:'Steward Eye free tools', what:'Invoice, receipt, QR and branding tools', svc:['web'], mk:'browsers', imgs:['tools-landing','tools-invoice'] },
     { id:'admin', client:'Steward Eye admin', what:'Analytics, bookings and blog dashboard', svc:['web'], mk:'browser', imgs:['admin'] }
   ];
-  const SVNAME = { web:'Website design', social:'Social media', ads:'Ads', seo:'SEO', branding:'Branding', sms:'SMS and email' };
+  const SVNAME = { web:'Website design', social:'Social media', ads:'Ads', seo:'SEO', branding:'Branding' };
   const im = (n, cls = '') => `<img class="${cls}" src="/img/work/${n}.jpg" alt="" loading="lazy" decoding="async">`;
   const MK = {
     slides:w => `<div class="mk mk-slides">${w.imgs.slice(0, 4).reverse().map((n, i) => `<div class="sl" style="--i:${i}">${im(n)}</div>`).join('')}</div>`,
@@ -526,7 +505,7 @@
         </div>`;
       return;
     }
-    const list = k === 'all' ? WORK.filter(w => ['doresa','nova','lasting','cfc','mint','crypto'].includes(w.id)) : WORK.filter(w => w.svc.includes(k === 'sms' ? 'ads' : k === 'seo' ? 'web' : k)).slice(0, 6);
+    const list = k === 'all' ? WORK.filter(w => ['doresa','nova','lasting','cfc','mint','crypto'].includes(w.id)) : WORK.filter(w => w.svc.includes(k === 'seo' ? 'web' : k)).slice(0, 6);
     $('svWork').innerHTML = `<div class="sv-head"><h2 class="big hl" style="max-width:15ch">${k === 'all' ? 'Proof, <b>not promises.</b>' : 'Work that <b>wins customers.</b>'}<span class="sub">Real clients, real pages, real results.</span></h2><a class="more" href="#work" data-wfilter="${k === 'all' ? 'all' : k}">See all work →</a></div>
       <div class="wk-grid">${list.map((w, i) => wcard(w, wide(list.length, i))).join('')}</div>`;
   }
@@ -595,11 +574,6 @@
       ['A logo that fails small', 'Your logo has to read on a profile picture, a sticker and a shop front. Many only work big, so they vanish where it counts.', 'Profile pictures, packaging'],
       ['Every design from scratch', 'Without templates, every post takes too long and looks a little off. A brand kit makes good-looking posts quick.', 'Templates'],
       ['Premium prices, cheap look', 'If your prices are high and your look isn\'t, people walk away. A strong brand makes your price feel fair.', 'Everywhere customers see you']] },
-    sms:{ h:'Why don\'t customers <b>come back?</b>', sub:'They liked you. They just forgot you.', rows:[
-      ['No list of past buyers', 'Most businesses never keep their customers\' numbers. Without a list, every sale is a one-off.', 'Your customer list'],
-      ['Asked, but didn\'t buy', 'Lots of people ask the price and go quiet. A friendly SMS a day or two later brings many of them back.', 'SMS, WhatsApp'],
-      ['Messages from a strange number', 'An SMS from an unknown number looks like a scam. Sent from your business name, it gets read.', 'SMS sender name'],
-      ['Offers nobody hears about', 'A sale only works if people know about it. One message to your list on the right day can fill the shop.', 'SMS, email']] },
     seo:{ h:'Why can\'t customers <b>find me on Google?</b>', sub:'They searched. Your competitor showed up.', rows:[
       ['Google can\'t read your site', 'Missing titles, messy headings and no schema make it hard for Google to tell what you sell, so it shows someone else.', 'Titles, headings, schema'],
       ['Not on Maps', 'Without a Google Business Profile that\'s set up properly, you miss the people searching for what you sell nearby.', 'Google Business Profile, Maps'],
