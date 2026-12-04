@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Every read and write goes through the Next.js server (Admin SDK), which is not affected by these rules.
+    // Browsers can never read or write the database directly.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

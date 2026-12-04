@@ -1,0 +1,7 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "events", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "visitors", "fieldPath": "expireAt", "ttl": true, "indexes": [] }
+  ]
+}

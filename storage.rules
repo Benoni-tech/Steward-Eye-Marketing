@@ -1,0 +1,10 @@
+rules_version = '2';
+// Browsers can't read or write Storage directly. The server uploads blog images (Admin SDK ignores rules),
+// and visitors see them through download-token links, which don't need these rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
