@@ -24,7 +24,7 @@ export default function ComingSoon({ slug }: { slug?: string }) {
               <span className="sub">{tool ? tool.desc : 'Invoices, receipts, QR codes and more. Free, no sign up.'}</span>
             </h1>
             <div className="acts">
-              <a className="cta-w anim" href="/book"><span>Book a free call</span>{DIAL}</a>
+              <a className="cta-w anim" href="/book-a-call"><span>Book a free call</span>{DIAL}</a>
             </div>
           </div>
           <div className="soon-art" aria-hidden="true">

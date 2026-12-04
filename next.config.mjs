@@ -24,6 +24,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // the booking page moved so book.stewardeye.com can be Steward Book; old links still land on it
+      { source: '/book', destination: '/book-a-call', permanent: true },
       { source: '/services/web', destination: '/services/website-design', permanent: true },
       { source: '/services/social', destination: '/services/social-media', permanent: true },
       { source: '/tools/invoice-generator', destination: '/tools/invoice', permanent: true },

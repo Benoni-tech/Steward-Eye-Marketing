@@ -14,7 +14,7 @@ Every link in the header, menus and footer has its own page.
 | `/pricing` | Plans |
 | `/faq` | Questions and answers |
 | `/health-check` | The free 7-question health check |
-| `/book` | Book a free call |
+| `/book-a-call` | Book a free call (`/book` redirects here; `book.stewardeye.com` is Steward Book) |
 | `/services` | All services and the bundle builder |
 | `/services/website-design`, `/services/social-media`, `/services/ads`, `/services/seo`, `/services/branding` | One page per service with packages (SMS and email is paused; its address redirects to `/services`) |
 | `/work` | Our work |

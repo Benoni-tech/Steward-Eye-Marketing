@@ -332,7 +332,7 @@
       <div class="w-art done-art"><canvas id="field" aria-hidden="true"></canvas></div>
       <div class="w-actions">
         <div class="card" style="align-items:center;text-align:center"><span class="lbl">Prefer to call now?</span><span class="phone">053 380 6791</span><span class="src">Call or WhatsApp Steward Eye</span></div>
-        <div class="done-acts"><a class="btn w" href="/book">${cta('Pick a time for the call')}</a></div>
+        <div class="done-acts"><a class="btn w" href="/book-a-call">${cta('Pick a time for the call')}</a></div>
       </div></section>`);
     mount(n); startField(true);
   }

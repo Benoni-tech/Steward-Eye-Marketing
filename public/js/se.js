@@ -109,7 +109,7 @@
   }, true);
 
   // Links to a home section that isn't on this page go to that section's own page (e.g. #book -> /book)
-  var PAGES = { book: '/book', check: '/health-check', plans: '/pricing', faq: '/faq', process: '/how-we-work', waiting: '/meet-them', meet: '/meet-them', stories: '/blog', work: '/work', services: '/services' };
+  var PAGES = { book: '/book-a-call', check: '/health-check', plans: '/pricing', faq: '/faq', process: '/how-we-work', waiting: '/meet-them', meet: '/meet-them', stories: '/blog', work: '/work', services: '/services' };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented) return;

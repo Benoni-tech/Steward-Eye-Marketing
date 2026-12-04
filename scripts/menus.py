@@ -3,7 +3,7 @@ import json, re, sys
 P = ''  # run from the project folder: python3 scripts/menus.py
 SOCIAL = {'Instagram': 'https://www.instagram.com/stewardeyeagency/', 'TikTok': 'https://www.tiktok.com/@stewardeye', 'Facebook': 'https://www.facebook.com/profile.php?id=61596258899609'}  # e.g. 'https://instagram.com/stewardeye'
 MAP = {'#top': '/', '#waiting': '/meet-them', '#meet': '/meet-them', '#process': '/how-we-work', '#plans': '/pricing',
-       '#faq': '/faq', '#stories': '/blog', '#check': '/health-check', '#book': '/book', '#work': '/work',
+       '#faq': '/faq', '#stories': '/blog', '#check': '/health-check', '#book': '/book-a-call', '#work': '/work',
        '#services': '/services', '#social': '/services/social-media', '#ads': '/services/ads', '#seo': '/services/seo',
        '#branding': '/services/branding', '#web': '/services/website-design', '#all': '/services'}
 SMS_TARGETS = ('#plans', '/#plans', '#services', '/#services', '/pricing', '/services')
@@ -31,7 +31,7 @@ def fix_block(b):
     # footer: every service and company page listed; free tools marked "coming soon"
     if '<a href="/how-we-work">How we work</a><a href="/pricing">' not in b:
         b = b.replace('<p>Company</p><a href="/work">Our work</a>', '<p>Company</p><a href="/work">Our work</a><a href="/how-we-work">How we work</a>')
-    b = b.replace('<a href="/blog">Blog</a><a href="/book">Book a free call</a></div>', '<a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/book">Book a free call</a></div>')
+    b = b.replace('<a href="/blog">Blog</a><a href="/book-a-call">Book a free call</a></div>', '<a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/book-a-call">Book a free call</a></div>')
     b = re.sub(r'<a href="(/tools[^"]*)">([^<]+)</a>', r'<a class="soon" href="\1">\2<em aria-hidden="true">Coming soon</em></a>', b)
     return b
 
