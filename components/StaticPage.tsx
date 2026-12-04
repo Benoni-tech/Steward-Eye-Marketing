@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import { headers } from 'next/headers';
+import { asset } from '@/lib/assets';
 
 /**
  * Renders a page designed as static markup (our own trusted content, never user input)
@@ -10,9 +11,9 @@ export default async function StaticPage({ html, scripts, route, className }: { 
   return (
     <>
       <div id="svc-root" className={className} data-route={route} dangerouslySetInnerHTML={{ __html: html }} />
-      <Script src="/js/se.js" strategy="afterInteractive" nonce={nonce} />
+      <Script src={asset('/js/se.js')} strategy="afterInteractive" nonce={nonce} />
       {scripts.map((s) => (
-        <Script key={s} src={s} strategy="afterInteractive" nonce={nonce} />
+        <Script key={s} src={asset(s)} strategy="afterInteractive" nonce={nonce} />
       ))}
     </>
   );

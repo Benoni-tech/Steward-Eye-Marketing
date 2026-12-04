@@ -730,10 +730,7 @@
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // moving dial on the main buttons: work out how far it travels to land on the words
-  window.fitCta = function(){
-    document.querySelectorAll('.cta-w.anim').forEach(b => { const s = b.querySelector('span'), i = b.querySelector('i'); if (!s || !i || !b.offsetWidth) return; const d = i.offsetLeft - (s.offsetLeft + s.offsetWidth * .42); b.style.setProperty('--tr', -Math.max(40, d) + 'px'); });
-  };
-  fitCta(); addEventListener('resize', fitCta); if (document.fonts) document.fonts.ready.then(fitCta);
+  // window.fitCta (the dial's travel on the main buttons) lives in se.js, for every page
   // search charts and count-ups animate when seen
   const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('go'); io.unobserve(en.target); }), { threshold:.25 });
   document.querySelectorAll('.gcard').forEach(el => reduce ? el.classList.add('go') : io.observe(el));

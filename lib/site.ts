@@ -10,7 +10,7 @@ export const SITE = {
   address: { country: 'GH' } as { locality?: string; region?: string; country: string },
   // Add your profile links when they're ready, e.g. 'https://www.instagram.com/stewardeye'.
   // They tell Google these accounts belong to you. Also add them in scripts/menus.py for the footer.
-  social: [] as string[],
+  social: ['https://www.facebook.com/profile.php?id=61596258899609', 'https://www.instagram.com/stewardeyeagency/', 'https://www.tiktok.com/@stewardeye'] as string[],
 };
 
 export const abs = (path: string) => SITE.url + (path.startsWith('/') ? path : '/' + path);

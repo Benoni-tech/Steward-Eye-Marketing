@@ -858,7 +858,7 @@ table.plans{width:100%;border-collapse:collapse;font-size:15px}
 .cta-w:hover i{transform:rotate(-8deg) scale(1.05)}
 .cta-w:hover i svg{transform:translate(-2px,-2px)}
 .cta-w:active{transform:scale(.98)}
-@media (max-width:760px){.hk .acts .cta-w{flex:1 1 100%;height:62px;font-size:16px;padding-left:24px}}
+@media (max-width:760px){.hk .acts .cta-w{flex:0 0 auto;height:62px;font-size:16px;padding-left:24px}}
 @media (prefers-reduced-motion:reduce){.cta-w::before{animation:none;display:none}}
 /* hero button: the dial slides over, clicks the words, and rides back */
 .cta-w{--tr:-110px}
@@ -884,7 +884,9 @@ button.cta-w{border:none;font-family:inherit;cursor:pointer}
 .lt .cta-w,.pwide .cta-w{box-shadow:0 0 0 1.5px #1a1a1a,inset 0 2px 1px #fff,inset 0 -3px 8px rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.18)}
 .form .cta-w{align-self:flex-start}
 .mm .mm-b .cta-w{height:62px;font-size:17px}
-.mbar .cta-w{flex:1;height:54px;font-size:16px;padding-left:22px}
+.mbar .cta-w{flex:0 1 auto;height:54px;font-size:16px;padding-left:22px}
+.mbar{justify-content:center}
+.mbar .wa img{width:34px;height:34px;display:block}
 @media (max-width:760px){.bar .side .cta-w{display:none}.form .cta-w{align-self:stretch}}
 @media (max-width:640px){.pwide .cta-w{justify-self:start}}
 

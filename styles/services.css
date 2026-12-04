@@ -1116,7 +1116,7 @@ main.swap .svh-l,main.swap .svh-r{animation:swapIn .6s cubic-bezier(.2,.7,.2,1)}
 .cta-w:hover i{transform:rotate(-8deg) scale(1.05)}
 .cta-w:hover i svg{transform:translate(-2px,-2px)}
 .cta-w:active{transform:scale(.98)}
-@media (max-width:760px){.hk .acts .cta-w{flex:1 1 100%;height:62px;font-size:16px;padding-left:24px}}
+@media (max-width:760px){.hk .acts .cta-w{flex:0 0 auto;height:62px;font-size:16px;padding-left:24px}}
 @media (prefers-reduced-motion:reduce){.cta-w::before{animation:none;display:none}}
 /* hero button: the dial slides over, clicks the words, and rides back */
 .cta-w{--tr:-110px}
@@ -1142,7 +1142,9 @@ button.cta-w{border:none;font-family:inherit;cursor:pointer}
 .lt .cta-w,.pwide .cta-w{box-shadow:0 0 0 1.5px #1a1a1a,inset 0 2px 1px #fff,inset 0 -3px 8px rgba(0,0,0,.14),0 10px 22px rgba(0,0,0,.18)}
 .form .cta-w{align-self:flex-start}
 .mm .mm-b .cta-w{height:62px;font-size:17px}
-.mbar .cta-w{flex:1;height:54px;font-size:16px;padding-left:22px}
+.mbar .cta-w{flex:0 1 auto;height:54px;font-size:16px;padding-left:22px}
+.mbar{justify-content:center}
+.mbar .wa img{width:34px;height:34px;display:block}
 @media (max-width:760px){.bar .side .cta-w{display:none}.form .cta-w{align-self:stretch}}
 @media (max-width:640px){.pwide .cta-w{justify-self:start}}
 
@@ -1379,7 +1381,7 @@ a.wk .wk-txt small{color:var(--or);font-weight:700}
   .hero .in.svh{margin-top:-24px}
   .svh-l h1{font-size:clamp(32px,9vw,44px)}
   .svh-l .acts{width:100%}
-  .svh-l .acts .cta-w{flex:1 1 100%}
+  .svh-l .acts .cta-w{flex:0 0 auto}
 }
 .cta-w{box-sizing:border-box;max-width:100%}
 .hero .in.svh{box-sizing:border-box}

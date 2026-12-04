@@ -167,6 +167,21 @@
     });
   }
 
+  // moving dial on the main buttons: work out how far it travels to land on the words
+  window.fitCta = function () {
+    document.querySelectorAll('.cta-w.anim').forEach(function (b) {
+      var s = b.querySelector('span'), i = b.querySelector('i');
+      if (!s || !i || !b.offsetWidth) return;
+      var d = i.offsetLeft - (s.offsetLeft + s.offsetWidth * 0.42);
+      b.style.setProperty('--tr', -Math.max(40, d) + 'px');
+    });
+  };
+  window.fitCta(); addEventListener('resize', window.fitCta);
+  if (document.fonts) document.fonts.ready.then(window.fitCta);
+  // the sticky phone bar is hidden (display:none) until the page is narrow; measure again once it shows
+  var mbar = document.getElementById('mbar');
+  if (mbar && 'MutationObserver' in window) new MutationObserver(window.fitCta).observe(mbar, { attributes: true, attributeFilter: ['class'] });
+
   // phone menu: Services opens a short list of the services
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.mm-tg');
