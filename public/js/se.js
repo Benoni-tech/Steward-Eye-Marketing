@@ -156,5 +156,16 @@
     if (a) a.href = waLink(a.getAttribute('data-wa'), a.getAttribute('data-ref'));
   }, true);
 
+  // hero videos: with reduced motion, no playback; the home film holds its last frame (the king) instead
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video.hero-vid').forEach(function (v) {
+      v.removeAttribute('autoplay'); v.pause();
+      if (v.hasAttribute('data-hold')) {
+        var end = function () { v.currentTime = Math.max(0, v.duration - 0.05); };
+        if (v.readyState >= 1) end(); else v.addEventListener('loadedmetadata', end, { once: true });
+      }
+    });
+  }
+
   window.SE = { post: post, track: track, waLink: waLink, taken: taken, loadTaken: loadTaken, saveHealth: saveHealth, lastHealth: lastHealth, formStart: Date.now() };
 })();

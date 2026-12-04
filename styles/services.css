@@ -1367,15 +1367,14 @@ a.wk .wk-txt small{color:var(--or);font-weight:700}
 /* services hero: the orange king knocks the rival over */
 .svh-hero{background:#030303;overflow:hidden}
 .svh-hero #heroMesh{display:none}
-.svh-hero #chess{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
-.svh-hero #chess.on{opacity:1}
+.svh-hero #heroVid{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:72% 50%}
 .svh-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,3,3,.92) 0%,rgba(3,3,3,.7) 30%,rgba(3,3,3,0) 55%),linear-gradient(180deg,rgba(3,3,3,.6),rgba(3,3,3,0) 30%)}
 .hero .in.svh{grid-template-columns:minmax(0,1fr);z-index:2}
 .svh-l{max-width:560px}
 .svh-l h1{font-size:clamp(36px,4.2vw,62px)}
 @media (max-width:760px){
   .svh-hero{min-height:0;padding:calc(env(safe-area-inset-top,0px) + 70px) 0 40px;flex-direction:column;align-items:stretch}
-  .svh-hero #chess{position:relative;inset:auto;height:min(58svh,480px);flex:none;-webkit-mask:linear-gradient(180deg,transparent 0,#000 10%,#000 78%,transparent);mask:linear-gradient(180deg,transparent 0,#000 10%,#000 78%,transparent)}
+  .svh-hero #heroVid{position:relative;inset:auto;height:min(58svh,480px);object-position:86% 50%;flex:none;-webkit-mask:linear-gradient(180deg,transparent 0,#000 10%,#000 78%,transparent);mask:linear-gradient(180deg,transparent 0,#000 10%,#000 78%,transparent)}
   .svh-hero::before{display:none}
   .hero .in.svh{margin-top:-24px}
   .svh-l h1{font-size:clamp(32px,9vw,44px)}
@@ -1387,7 +1386,7 @@ a.wk .wk-txt small{color:var(--or);font-weight:700}
 /* phones: the hero button must sit above the fold */
 @media (max-width:760px){
   .svh-hero{padding-bottom:24px}
-  .svh-hero #chess{height:clamp(200px,calc(100svh - 360px),460px)}
+  .svh-hero #heroVid{height:clamp(200px,calc(100svh - 360px),460px)}
   .svh-l .crumbs{display:none}
   .svh-l{gap:18px}
   .svh-l h1{font-size:clamp(30px,8.4vw,40px)}

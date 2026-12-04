@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={pageSchema({ ...P, title: 'Steward Eye' })} />
-      <StaticPage html={withLatestPosts(homeHtml, posts)} scripts={['/js/home.js', '/js/chess.js']} />
+      <StaticPage html={withLatestPosts(homeHtml, posts)} scripts={['/js/home.js']} />
     </>
   );
 }

@@ -97,6 +97,6 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     // everything except static files and images
-    { source: '/((?!_next/static|_next/image|favicon.ico|img/|js/|robots.txt|sitemap.xml).*)' },
+    { source: '/((?!_next/static|_next/image|favicon.ico|img/|js/|video/|robots.txt|sitemap.xml).*)' },
   ],
 };
