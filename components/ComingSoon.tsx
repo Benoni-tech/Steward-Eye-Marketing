@@ -1,5 +1,5 @@
 import SiteShell from '@/components/SiteShell';
-import { TOOLS } from '@/lib/tools';
+import { LIVE_TOOLS, TOOLS } from '@/lib/tools';
 import '@/styles/home.css';
 
 const DIAL = (
@@ -47,7 +47,7 @@ export default function ComingSoon({ slug }: { slug?: string }) {
               <a key={t.slug} href={`/tools/${t.slug}`} className={t.slug === slug ? 'on' : ''} aria-current={t.slug === slug ? 'page' : undefined}>
                 <Icon d={t.icon} />
                 <b>{t.short}</b>
-                <small>Coming soon</small>
+                <small className={LIVE_TOOLS.includes(t.slug) ? 'live' : undefined}>{LIVE_TOOLS.includes(t.slug) ? 'Free · Try it now' : 'Coming soon'}</small>
               </a>
             ))}
           </div>

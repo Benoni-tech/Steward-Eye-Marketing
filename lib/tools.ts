@@ -1,4 +1,5 @@
-/** The free tools, shown as "coming soon" until they launch (their finished code is in later/tools). */
+/** The free tools. Ones in LIVE_TOOLS have their own page; the rest show "coming soon" (finished code in later/tools). */
+export const LIVE_TOOLS: readonly string[] = ['receipt', 'invoice', 'sign'];
 export const TOOLS = [
   { slug: 'invoice', name: 'Invoice generator', short: 'Invoice', desc: 'Make a clean invoice in cedis and send it on WhatsApp.', icon: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>' },
   { slug: 'receipt', name: 'Receipt generator', short: 'Receipt', desc: 'Receipts for cash, MoMo and bank payments, ready to share.', icon: '<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>' },

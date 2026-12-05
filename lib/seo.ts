@@ -93,6 +93,39 @@ export function faqSchema(qa: [string, string][]) {
   };
 }
 
+/** A free tool that runs in the browser (receipt, invoice, sign online...). Free offer in cedis. */
+export function toolSchema(opts: { path: string; name: string; description: string; features: string[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': abs(opts.path) + '#app',
+    name: opts.name,
+    description: opts.description,
+    url: abs(opts.path),
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any (works in the browser)',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'en-GH',
+    featureList: opts.features,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'GHS', availability: 'https://schema.org/InStock' },
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'Ghana' },
+    mainEntityOfPage: { '@id': abs(opts.path) + '#webpage' },
+  };
+}
+
+/** The list of tools on /tools. */
+export function toolListSchema(tools: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': abs('/tools') + '#tools',
+    name: `Free tools from ${SITE.name}`,
+    itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: abs(t.path) })),
+  };
+}
+
 /** A blog article. */
 export function articleSchema(p: { slug: string; title: string; excerpt: string; cover: string; keywords: string[]; category: string; publishAt: number; updatedAt: number; words: number; type?: 'BlogPosting' | 'Article' | 'NewsArticle' }) {
   const url = abs(`/blog/${p.slug}`);

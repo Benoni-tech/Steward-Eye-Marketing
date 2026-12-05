@@ -64,6 +64,7 @@ h1.hl span.sub{display:block;margin-top:.55em;max-width:30ch;font-size:.36em;lin
 .soon-tools a svg{color:#0a0a0a}
 .soon-tools a b{font-size:16px;line-height:1.2;letter-spacing:-.01em}
 .soon-tools a small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4572E}
+.soon-tools a small.live{color:#1F7A4D}
 .soon-tools a.on{background:#0a0a0a;color:#fff}
 .soon-tools a.on svg{color:#E4572E}
 

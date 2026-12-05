@@ -73,6 +73,9 @@ export async function middleware(req: NextRequest) {
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,
     `connect-src 'self'${dev ? ' ws:' : ''}`,
+    // background workers from our own files only (the PDF reader on /tools/sign). Without this, workers fall back to
+    // script-src, where 'strict-dynamic' ignores 'self' and blocks them
+    `worker-src 'self' blob:`,
     `frame-src 'none'`,
     `frame-ancestors 'none'`,
     `object-src 'none'`,

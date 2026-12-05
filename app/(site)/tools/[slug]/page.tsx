@@ -3,13 +3,14 @@ import { notFound } from 'next/navigation';
 import ComingSoon from '@/components/ComingSoon';
 import JsonLd from '@/components/JsonLd';
 import { meta, pageSchema } from '@/lib/seo';
-import { TOOLS } from '@/lib/tools';
+import { LIVE_TOOLS, TOOLS } from '@/lib/tools';
 
 type Props = { params: Promise<{ slug: string }> };
-const find = (slug: string) => TOOLS.find((t) => t.slug === slug);
+// live tools have their own folder (e.g. tools/receipt), so they're not built here
+const find = (slug: string) => TOOLS.find((t) => t.slug === slug && !LIVE_TOOLS.includes(t.slug));
 
 export function generateStaticParams() {
-  return TOOLS.map((t) => ({ slug: t.slug }));
+  return TOOLS.filter((t) => !LIVE_TOOLS.includes(t.slug)).map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

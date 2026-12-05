@@ -29,10 +29,17 @@ def fix_block(b):
         if url: b = re.sub(rf'<a class="soc" href="[#/]"\s*aria-label="{name}">', f'<a class="soc" href="{url}" target="_blank" rel="noopener" aria-label="{name}">', b)
         else: b = re.sub(rf'<a class="soc" href="[#/]"\s*aria-label="{name}">.*?</a>', '', b, flags=re.S)
     # footer: every service and company page listed; free tools marked "coming soon"
-    if '<a href="/how-we-work">How we work</a><a href="/pricing">' not in b:
+    # (only when it isn't there already, so running this again never adds a second "How we work")
+    if '<p>Company</p><a href="/work">Our work</a><a href="/how-we-work">' not in b:
         b = b.replace('<p>Company</p><a href="/work">Our work</a>', '<p>Company</p><a href="/work">Our work</a><a href="/how-we-work">How we work</a>')
     b = b.replace('<a href="/blog">Blog</a><a href="/book-a-call">Book a free call</a></div>', '<a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/book-a-call">Book a free call</a></div>')
-    b = re.sub(r'<a href="(/tools[^"]*)">([^<]+)</a>', r'<a class="soon" href="\1">\2<em aria-hidden="true">Coming soon</em></a>', b)
+    if '<a href="/tools/sign">' not in b:
+        b = b.replace('<a href="/tools/receipt">Receipt generator</a>', '<a href="/tools/receipt">Receipt generator</a><a href="/tools/sign">Sign online</a>')
+    # free tools that have launched lose the mark: add each one to LIVE_TOOLS as it goes live
+    LIVE_TOOLS = ('/tools', '/tools/receipt', '/tools/invoice', '/tools/sign')
+    b = re.sub(r'<a href="(/tools[^"]*)">([^<]+)</a>', lambda m: m.group(0) if m.group(1) in LIVE_TOOLS else f'<a class="soon" href="{m.group(1)}">{m.group(2)}<em aria-hidden="true">Coming soon</em></a>', b)
+    for live in LIVE_TOOLS:
+        b = re.sub(rf'<a class="soon" href="{live}">([^<]+)<em aria-hidden="true">Coming soon</em></a>', rf'<a href="{live}">\1</a>', b)
     return b
 
     return b

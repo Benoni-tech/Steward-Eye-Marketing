@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { livePosts, categories } from '@/lib/posts';
+import { LIVE_TOOLS } from '@/lib/tools';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,8 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://stewardeye.com';
   const pages = ['', '/services', '/services/website-design', '/services/social-media', '/services/ads', '/services/seo', '/services/branding', '/work', '/blog', '/meet-them', '/how-we-work', '/pricing', '/faq', '/health-check', '/book-a-call', '/privacy', '/terms'];
-  // /tools pages stay out until the tools launch (they're marked noindex while they say "coming soon"); tag pages are noindex
+  // each free tool joins once it launches; the rest are noindex while they say "coming soon". Tag pages are noindex
+  pages.push('/tools', ...LIVE_TOOLS.map((t) => `/tools/${t}`));
   const posts = (await livePosts(500).catch(() => [])).filter((p) => !p.seo.noindex && !p.seo.canonical);
   const latest = new Map<string, number>();
   for (const p of posts) latest.set(p.categorySlug, Math.max(latest.get(p.categorySlug) || 0, p.updatedAt));
